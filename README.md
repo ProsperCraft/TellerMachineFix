@@ -1,6 +1,6 @@
 # Teller Machine Fix
 
-A small Vintage Story 1.22.8 mod for Vinconomy 6.0.3.
+A small Vintage Story 1.22.8 mod for [Vinconomy](https://mods.vintagestory.at/vinconomy) 6.0.3. [Download on ModDB](https://mods.vintagestory.at/tellermachinefix).
 
 Vinconomy teller machines stop loading the first time their area reloads after they are placed. They show nothing, and breaking one closes the game:
 
