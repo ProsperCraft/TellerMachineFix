@@ -1,0 +1,12 @@
+{
+  "type": "code",
+  "modid": "prospertellermachinefix",
+  "name": "Teller Machine Fix",
+  "authors": [ "ProsperCraft" ],
+  "description": "Vinconomy teller machines keep working after their area reloads, and no longer crash the game when you break them.",
+  "version": "1.0.0",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": false,
+  "dependencies": { "game": "1.22.8", "vinconomy": "6.0.3", "commercially": "0.1.1" }
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- The version is part of the DLL name: a running client cannot replace a DLL it has already loaded. -->
+    <ModVersion>1.0.0</ModVersion>
+    <AssemblyName>TellerMachineFix-$(ModVersion)</AssemblyName>
+    <RootNamespace>TellerMachineFix</RootNamespace>
+    <Version>$(ModVersion)</Version>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="tests/**/*.cs" />
+    <Reference Include="VintagestoryAPI"><HintPath>$(VINTAGE_STORY)/VintagestoryAPI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(VINTAGE_STORY)/Lib/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Vinconomy"><HintPath>$(SHOP_MODS)/vinconomy/Vinconomy.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Commercially"><HintPath>$(SHOP_MODS)/commercially/Commercially.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
