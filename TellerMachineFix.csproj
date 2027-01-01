@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <!-- The version is part of the DLL name: a running client cannot replace a DLL it has already loaded. -->
-    <ModVersion>1.0.0</ModVersion>
+    <ModVersion>1.0.1</ModVersion>
     <AssemblyName>TellerMachineFix-$(ModVersion)</AssemblyName>
     <RootNamespace>TellerMachineFix</RootNamespace>
     <Version>$(ModVersion)</Version>
