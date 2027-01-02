@@ -8,6 +8,7 @@ using Commercially.Vinconomy.GUI.Tabs;
 using Commercially.Vinconomy.Interfaces;
 using Commercially.Vinconomy.Inventory.StallSlots;
 using HarmonyLib;
+using TellerMachineFix;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 
@@ -66,6 +67,15 @@ static class Run
         Check("with fix, window closed on buyer tab", Sale(false, false), s => s == "ok");
         Check("with fix, window closed on owner tab", Sale(true, false), s => s == "ok");
         Check("with fix, owner tab showing", Sale(true, true), s => s == "servings written");
+        // Who sees the owner tab. Ownership itself is the shop mod's own check, answered here.
+        var own = new Harmony("owner"); own.Patch(AccessTools.Method(typeof(Commercially.Common.Util.CommUtils), "IsLocalPlayerOwner"), prefix: new HarmonyMethod(typeof(Run), nameof(Owner)));
+        string Seen(bool mine) { owner = mine; return new MealShopOwnerTab().IsVisible() ? "shown" : "hidden"; }
+        Check("without fix, owner tab for a customer", Seen(false), s => s == "shown");
+        ShopClickGuard.Patches[0].Install(h);
+        Check("with fix, owner tab for a customer", Seen(false), s => s == "hidden");
+        Check("with fix, owner tab for the owner", Seen(true), s => s == "shown");
         return bad;
     }
+    static bool owner;
+    public static bool Owner(ref bool __result) { __result = owner; return false; }
 }

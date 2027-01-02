@@ -19,7 +19,7 @@ public sealed class FixSystem : ModSystem
             counted = true;
             if (users > 1) return;
             var harmony = new Harmony(HarmonyId);
-            foreach (var (name, install) in ShopLoadGuard.Patches.Concat(ShopWindowGuard.Patches))
+            foreach (var (name, install) in ShopLoadGuard.Patches.Concat(ShopWindowGuard.Patches).Concat(ShopClickGuard.Patches))
             {
                 try { install(harmony); }
                 catch (Exception ex) { api.Logger.Error("[Teller Machine Fix] {0} not patched: {1}", name, ex); continue; }
